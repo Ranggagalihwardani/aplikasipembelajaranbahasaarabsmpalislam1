@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mufrodat Bab 1</title>
+<title>Qiroah Bab 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -19,16 +19,16 @@
         position:relative;
     }
 
-    /* Particles */
     .particles{
         position:fixed;top:0;left:0;width:100%;height:100%;
         overflow:hidden;pointer-events:none;z-index:0;
     }
+
     .particle{
         position:absolute;width:5px;height:5px;
-        background:rgba(253,187,45,0.6);border-radius:50%;
+        background:rgba(253,187,45,.6);border-radius:50%;
         animation:float-particle 20s infinite;
-        box-shadow:0 0 10px rgba(253,187,45,0.8);
+        box-shadow:0 0 10px rgba(253,187,45,.8);
     }
 
     .content-wrapper{ position:relative; z-index:1; }
@@ -37,123 +37,112 @@
     .back-btn{
         position:fixed;top:20px;left:20px;width:55px;height:55px;
         background:rgba(253,187,45,.85);
-        border-radius:50%;backdrop-filter:blur(5px);
-        display:flex;align-items:center;justify-content:center;
+        border-radius:50%;display:flex;align-items:center;justify-content:center;
         font-size:28px;font-weight:bold;color:#1a1a1a;
-        box-shadow:0 8px 25px rgba(0,0,0,0.35);
-        cursor:pointer;transition:.3s ease;z-index:999;
+        cursor:pointer;transition:.3s ease;
+        box-shadow:0 8px 25px rgba(0,0,0,.35);
+        z-index:999;
     }
-    .back-btn:hover{transform:scale(1.1);}
-    .back-btn:active{transform:scale(.95);}
+    .back-btn:hover{ transform:scale(1.1); }
+    .back-btn:active{ transform:scale(.95); }
 
     /* Header */
     .header-section{
         text-align:center;
         padding:90px 20px 25px;
-        color:white;
         animation:fadeInDown .8s ease;
+        color:white;
     }
+
     .header-section h1{
         font-size:2.3rem;font-weight:700;color:#fdbb2d;
         text-shadow:0 4px 20px rgba(253,187,45,.6);
     }
-    .header-section p{
-        margin-top:5px;opacity:.9;font-size:1.1rem;
+
+    .header-section p{ margin-top:5px;opacity:.9;font-size:1.1rem; }
+
+    .wrapper{
+        width:90%;
+        max-width:900px;
+        margin:20px auto 60px;
+        display:flex;
+        flex-direction:column;
+        gap:30px;
+        position:relative;
+        z-index:1;
     }
 
-    /* Daftar Mufrodat */
-    .container{
-        width:90%;max-width:900px;
-        margin:20px auto 80px;
-    }
-
-    .mufrodat-card{
-        background:rgba(26,42,108,.75);
-        padding:20px 25px;
+    /* CARD GAMBAR */
+    .card-img{
+        background:rgba(26,42,108,0.45);
+        backdrop-filter:blur(10px);
+        padding:20px;
         border-radius:20px;
-        margin-bottom:15px;
+        border:2px solid rgba(255,255,255,0.15);
+        box-shadow:0 10px 30px rgba(0,0,0,0.35);
+        cursor:pointer;
+        transition:.3s ease;
+    }
+
+    .card-img:hover{
+        transform:scale(1.02);
+        box-shadow:0 15px 40px rgba(253,187,45,0.4);
+    }
+
+    .img-full{
+        width:100%;
+        border-radius:15px;
+        margin-top:15px;
+    }
+
+    /* AUDIO BOX */
+    .audio-box{
+        width:100%;
+        background:rgba(26,42,108,.75);
+        padding:30px;
+        border-radius:25px;
         border:2px solid rgba(255,255,255,.1);
         backdrop-filter:blur(10px);
         box-shadow:0 10px 30px rgba(0,0,0,.35);
-        animation:fadeInUp .8s ease;
+        animation:fadeInUp 1s ease;
+        text-align:center;
         color:white;
-        display:flex;justify-content:space-between;
-        align-items:center;
-    }
-
-    .arabic{
-        font-size:2rem;
-        font-family:'Traditional Arabic',serif;
-        color:#ffd369;
-    }
-
-    .latin{
-        font-size:1.1rem;
-        opacity:.9;
     }
 
     .audio-btn{
+        margin-top:15px;
         background:#fdbb2d;
-        color:#222;
-        border-radius:10px;
-        padding:8px 12px;
-        cursor:pointer;
-        font-weight:600;
-        transition:.3s;
+        padding:12px 20px;
         border:none;
+        border-radius:12px;
+        font-weight:700;
+        cursor:pointer;
+        color:#222;
+        font-size:1.1rem;
+        transition:.3s;
     }
 
     .audio-btn:hover{
-        transform:scale(1.1);
-        box-shadow:0 0 15px rgba(253,187,45,.8);
+        transform:scale(1.08);
+        box-shadow:0 0 15px rgba(253,187,45,0.7);
     }
 
-    .wrapper {
-    width: 90%;
-    max-width: 900px;
-    margin: 20px auto 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.card-img {
-    background: rgba(26,42,108,0.45);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    border-radius: 20px;
-    border: 2px solid rgba(255,255,255,0.15);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-.card-img:hover {
-    transform: scale(1.02);
-    box-shadow: 0 15px 40px rgba(253,187,45,0.4);
-}
-
-.img-full {
-    width: 100%;
-    border-radius: 15px;
-    margin-top: 15px;
-}
-
-
-    /* Animations */
     @keyframes gradientFlow{
         0%{background-position:0 50%;}
         50%{background-position:100% 50%;}
         100%{background-position:0 50%;}
     }
+
     @keyframes fadeInDown{
         from{opacity:0;transform:translateY(-25px);}
         to{opacity:1;transform:translateY(0);}
     }
+
     @keyframes fadeInUp{
         from{opacity:0;transform:translateY(25px);}
         to{opacity:1;transform:translateY(0);}
     }
+
     @keyframes float-particle{
         0%{transform:translateY(100vh);opacity:0;}
         15%{opacity:1;}
@@ -170,51 +159,51 @@
 <!-- Tombol Kembali -->
 <div class="back-btn" onclick="history.back()">⬅</div>
 
-<!-- Suara Klik -->
-<audio id="clickSound">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f148d464e.mp3?filename=click-124467.mp3">
-</audio>
+<div class="header-section">
+    <h1>Qiroah Bab 6</h1>
+    <p>Bacaan untuk Qiroah bab 6</p>
+</div>
 
-<div class="content-wrapper">
+<div class="wrapper">
 
-    <div class="header-section">
-        <h1>القراءة</h1>
-        <p>Qiroah Bab 6</p>
+    <!-- AUDIO DIATAS GAMBAR -->
+    <div class="audio-box">
+        <h2 style="color:#ffd369;margin-bottom:10px;">Putar Audio</h2>
+
+        <button class="audio-btn" onclick="playAudio('audio1')">🔊 Play Audio Bab 6</button>
+
+        <audio id="audio1">
+            <source src="Audio/audio6.mp3" type="audio/mpeg">
+        </audio>
     </div>
 
-   <div class="wrapper">
-
-    <div class="card-img" onclick="window.open('images/mufrodat1-full.png')">
-        <!-- 🔽 Ganti 2 gambar ini -->
-        <img src="images/qiroah6.jpg" alt="Mufrodat 1" class="img-full">
-       
+    <!-- GAMBAR -->
+    <div class="card-img" onclick="window.open('images/qiroah1-full.png')">
+        <img src="images/qiroah6.jpg" alt="Qiroah 1" class="img-full">
     </div>
-
-    
 
 </div>
 
-
 <script>
 function createParticles(){
-    const particles = document.getElementById("particles");
-    for(let i = 0; i < 50; i++){
-        const p = document.createElement("div");
-        p.className = "particle";
-        p.style.left = Math.random() * 100 + "%";
-        p.style.animationDelay = Math.random() * 20 + "s";
-        p.style.animationDuration = (Math.random() * 10 + 15) + "s";
-        particles.appendChild(p);
+    const p = document.getElementById("particles");
+    for(let i=0;i<50;i++){
+        const d=document.createElement("div");
+        d.className="particle";
+        d.style.left=Math.random()*100+"%";
+        d.style.animationDelay=Math.random()*20+"s";
+        d.style.animationDuration=(Math.random()*10+15)+"s";
+        p.appendChild(d);
     }
 }
 
-function playAudio(id){
-    const a = document.getElementById(id);
-    a.currentTime = 0;
-    a.play();
-}
-
 document.addEventListener("DOMContentLoaded", createParticles);
+
+// PLAY AUDIO FUNCTION
+function playAudio(id){
+    const audio = document.getElementById(id);
+    audio.play();
+}
 </script>
 
 </body>

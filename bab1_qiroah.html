@@ -23,6 +23,7 @@
         position:fixed;top:0;left:0;width:100%;height:100%;
         overflow:hidden;pointer-events:none;z-index:0;
     }
+
     .particle{
         position:absolute;width:5px;height:5px;
         background:rgba(253,187,45,.6);border-radius:50%;
@@ -52,105 +53,96 @@
         animation:fadeInDown .8s ease;
         color:white;
     }
+
     .header-section h1{
         font-size:2.3rem;font-weight:700;color:#fdbb2d;
         text-shadow:0 4px 20px rgba(253,187,45,.6);
     }
-    .header-section p{
-        margin-top:5px;opacity:.9;font-size:1.1rem;
+
+    .header-section p{ margin-top:5px;opacity:.9;font-size:1.1rem; }
+
+    .wrapper{
+        width:90%;
+        max-width:900px;
+        margin:20px auto 60px;
+        display:flex;
+        flex-direction:column;
+        gap:30px;
+        position:relative;
+        z-index:1;
     }
 
-    /* Qiroah Box */
-    .qiroah-box{
-        width:90%;max-width:900px;
+    /* CARD GAMBAR */
+    .card-img{
+        background:rgba(26,42,108,0.45);
+        backdrop-filter:blur(10px);
+        padding:20px;
+        border-radius:20px;
+        border:2px solid rgba(255,255,255,0.15);
+        box-shadow:0 10px 30px rgba(0,0,0,0.35);
+        cursor:pointer;
+        transition:.3s ease;
+    }
+
+    .card-img:hover{
+        transform:scale(1.02);
+        box-shadow:0 15px 40px rgba(253,187,45,0.4);
+    }
+
+    .img-full{
+        width:100%;
+        border-radius:15px;
+        margin-top:15px;
+    }
+
+    /* AUDIO BOX */
+    .audio-box{
+        width:100%;
         background:rgba(26,42,108,.75);
-        margin:20px auto;
         padding:30px;
         border-radius:25px;
         border:2px solid rgba(255,255,255,.1);
         backdrop-filter:blur(10px);
-        color:white;
         box-shadow:0 10px 30px rgba(0,0,0,.35);
         animation:fadeInUp 1s ease;
-        line-height:2;
+        text-align:center;
+        color:white;
     }
 
-    .arabic-text{
-        font-size:1.8rem;
-        font-family:'Traditional Arabic', serif;
-        text-align:right;
-        margin-bottom:20px;
-        color:#ffe9a3;
-    }
-
-    .translation{
-        background:rgba(255,255,255,.1);
-        padding:15px;
-        border-radius:10px;
+    .audio-btn{
         margin-top:15px;
-        font-size:1rem;
-        line-height:1.7;
-    }
-
-    /* Questions */
-    .question-box{
-        margin-top:30px;
-        padding:20px;
-        background:rgba(255,255,255,.1);
-        border-radius:15px;
-    }
-
-    .question{
-        margin-bottom:15px;
+        background:#fdbb2d;
+        padding:12px 20px;
+        border:none;
+        border-radius:12px;
+        font-weight:700;
+        cursor:pointer;
+        color:#222;
         font-size:1.1rem;
-        color:#fff;
+        transition:.3s;
     }
 
-    .wrapper {
-    width: 90%;
-    max-width: 900px;
-    margin: 20px auto 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.card-img {
-    background: rgba(26,42,108,0.45);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    border-radius: 20px;
-    border: 2px solid rgba(255,255,255,0.15);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    cursor: pointer;
-    transition: .3s ease;
-}
-
-.card-img:hover {
-    transform: scale(1.02);
-    box-shadow: 0 15px 40px rgba(253,187,45,0.4);
-}
-
-.img-full {
-    width: 100%;
-    border-radius: 15px;
-    margin-top: 15px;
-}
-
+    .audio-btn:hover{
+        transform:scale(1.08);
+        box-shadow:0 0 15px rgba(253,187,45,0.7);
+    }
 
     @keyframes gradientFlow{
         0%{background-position:0 50%;}
         50%{background-position:100% 50%;}
         100%{background-position:0 50%;}
     }
+
     @keyframes fadeInDown{
         from{opacity:0;transform:translateY(-25px);}
         to{opacity:1;transform:translateY(0);}
     }
+
     @keyframes fadeInUp{
         from{opacity:0;transform:translateY(25px);}
         to{opacity:1;transform:translateY(0);}
     }
+
     @keyframes float-particle{
         0%{transform:translateY(100vh);opacity:0;}
         15%{opacity:1;}
@@ -168,37 +160,50 @@
 <div class="back-btn" onclick="history.back()">⬅</div>
 
 <div class="header-section">
-        <h1>Qiroah Bab 1</h1>
-        <p>Bacaan untuk Qiroah bab 1</p>
-    </div>
+    <h1>Qiroah Bab 1</h1>
+    <p>Bacaan untuk Qiroah bab 1</p>
+</div>
 
 <div class="wrapper">
 
-    <div class="card-img" onclick="window.open('images/mufrodat1-full.png')">
-        <!-- 🔽 Ganti 2 gambar ini -->
-        <img src="images/qiroah1.png" alt="Mufrodat 1" class="img-full">
-        
+    <!-- AUDIO DIATAS GAMBAR -->
+    <div class="audio-box">
+        <h2 style="color:#ffd369;margin-bottom:10px;">Putar Audio</h2>
+
+        <button class="audio-btn" onclick="playAudio('audio1')">🔊 Play Audio Bab 1</button>
+
+        <audio id="audio1">
+            <source src="Audio/audiobab1.mp3" type="audio/mpeg">
+        </audio>
     </div>
 
-    
+    <!-- GAMBAR -->
+    <div class="card-img" onclick="window.open('images/qiroah1-full.png')">
+        <img src="images/qiroah1.png" alt="Qiroah 1" class="img-full">
+    </div>
 
 </div>
-
 
 <script>
 function createParticles(){
     const p = document.getElementById("particles");
-    for(let i = 0; i < 50; i++){
-        const d = document.createElement("div");
-        d.className = "particle";
-        d.style.left = Math.random() * 100 + "%";
-        d.style.animationDelay = Math.random() * 20 + "s";
-        d.style.animationDuration = (Math.random() * 10 + 15) + "s";
+    for(let i=0;i<50;i++){
+        const d=document.createElement("div");
+        d.className="particle";
+        d.style.left=Math.random()*100+"%";
+        d.style.animationDelay=Math.random()*20+"s";
+        d.style.animationDuration=(Math.random()*10+15)+"s";
         p.appendChild(d);
     }
 }
 
 document.addEventListener("DOMContentLoaded", createParticles);
+
+// PLAY AUDIO FUNCTION
+function playAudio(id){
+    const audio = document.getElementById(id);
+    audio.play();
+}
 </script>
 
 </body>
