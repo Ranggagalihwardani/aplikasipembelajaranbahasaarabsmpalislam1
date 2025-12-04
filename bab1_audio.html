@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Bab 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+        font-family:'Poppins', sans-serif;
+        background:linear-gradient(135deg,#1a2a6c 0%,#b21f1f 50%,#fdbb2d 100%);
+        background-size:400% 400%;
+        animation:gradientFlow 15s ease infinite;
+        min-height:100vh;
+        overflow-x:hidden;
+        position:relative;
+    }
+
+    /* Particles */
+    .particles{
+        position:fixed;top:0;left:0;width:100%;height:100%;
+        overflow:hidden;z-index:0;pointer-events:none;
+    }
+    .particle{
+        position:absolute;width:5px;height:5px;border-radius:50%;
+        background:rgba(253,187,45,.6);
+        animation:float-particle 20s infinite;
+        box-shadow:0 0 10px rgba(253,187,45,.8);
+    }
+
+    /* Tombol Kembali */
+    .back-btn{
+        position:fixed;top:20px;left:20px;width:55px;height:55px;
+        background:rgba(253,187,45,.85);
+        backdrop-filter:blur(5px);
+        border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        font-size:28px;font-weight:700;color:#1a1a1a;
+        cursor:pointer;transition:.3s;
+        box-shadow:0 8px 25px rgba(0,0,0,.35);
+        z-index:999;
+    }
+    .back-btn:hover{transform:scale(1.1);}
+    .back-btn:active{transform:scale(.95);}
+
+    .content-wrapper{position:relative;z-index:1;}
+
+    /* Header */
+    .header-section{
+        text-align:center;
+        padding:90px 20px 20px;
+        color:white;
+        animation:fadeInDown .8s ease;
+    }
+    .header-section h1{
+        font-size:2.4rem;
+        color:#fdbb2d;
+        text-shadow:0 4px 20px rgba(253,187,45,.6);
+        font-weight:700;
+    }
+    .header-section p{
+        margin-top:10px;font-size:1.1rem;opacity:.9;
+    }
+
+    /* Audio Card */
+    .audio-box{
+        width:90%;
+        max-width:600px;
+        background:rgba(26,42,108,.75);
+        margin:30px auto 60px;
+        padding:30px;
+        border-radius:25px;
+        border:2px solid rgba(255,255,255,.1);
+        backdrop-filter:blur(10px);
+        box-shadow:0 10px 30px rgba(0,0,0,.35);
+        animation:fadeInUp 1s ease;
+        text-align:center;
+        color:white;
+    }
+
+    .audio-btn {
+        margin-top: 15px;
+        background: #fdbb2d;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #222;
+        font-size: 1.1rem;
+        transition: .3s;
+    }
+    .audio-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 15px rgba(253,187,45,0.7);
+    }
+
+    /* Animations */
+    @keyframes gradientFlow{
+        0%{background-position:0 50%;}
+        50%{background-position:100% 50%;}
+        100%{background-position:0 50%;}
+    }
+    @keyframes fadeInDown{
+        from{opacity:0;transform:translateY(-25px);}
+        to{opacity:1;transform:translateY(0);}
+    }
+    @keyframes fadeInUp{
+        from{opacity:0;transform:translateY(25px);}
+        to{opacity:1;transform:translateY(0);}
+    }
+    @keyframes float-particle{
+        0%{transform:translateY(100vh);opacity:0;}
+        15%{opacity:1;}
+        85%{opacity:1;}
+        100%{transform:translateY(-100vh);opacity:0;}
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- Particle Background -->
+<div class="particles" id="particles"></div>
+
+<!-- Tombol Kembali -->
+<div class="back-btn" onclick="history.back()">⬅</div>
+
+<div class="content-wrapper">
+
+    <div class="header-section">
+        <h1>Audio Bab 1</h1>
+        <p>Audio Qiroah Bab 1</p>
+    </div>
+
+    <!-- AUDIO BOX -->
+    <div class="audio-box">
+        <h2 style="color:#ffd369;margin-bottom:10px;">Putar Audio</h2>
+
+        <button class="audio-btn" onclick="playAudio('audio1')">🔊 Play Audio Bab 1</button>
+
+        <!-- File Audio -->
+        <audio id="audio1">
+            <source src="audio/Audio1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+</div>
+
+<script>
+function createParticles(){
+    const p = document.getElementById("particles");
+    for(let i=0;i<50;i++){
+        const d=document.createElement("div");
+        d.className="particle";
+        d.style.left=Math.random()*100+"%";
+        d.style.animationDelay=Math.random()*20+"s";
+        d.style.animationDuration=(Math.random()*10+15)+"s";
+        p.appendChild(d);
+    }
+}
+
+function playAudio(id) {
+    const audio = document.getElementById(id);
+    audio.currentTime = 0;
+    audio.play();
+}
+
+document.addEventListener("DOMContentLoaded", createParticles);
+</script>
+
+</body>
+</html>
